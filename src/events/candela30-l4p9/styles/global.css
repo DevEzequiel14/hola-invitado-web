@@ -5,23 +5,24 @@
 	--navy: #0e0e0e;
 	--navy-2: #1a1410;
 	--royal: #2a2118;
-	--gold: #d4af37;
-	--gold-soft: #e8d5b5;
-	--gold-ink: #7a5a14;
+	/* Oro más claro que el ocre del print, para no mimetizarse */
+	--gold: #e2bc3f;
+	--gold-soft: #f3e2bc;
+	--gold-ink: #6e5010;
 	--leopard: #c9a56a;
 	--leopard-deep: #6b5340;
 	--paper: #f5e6c8;
 	--paper-2: #e8d9c0;
-	--ink: #0e0e0e;
-	--text: #f5e6c8;
-	--text-soft: #d4c4a8;
-	--muted: #a89880;
+	--ink: #14100c;
+	--text: #fff6e8;
+	--text-soft: #ebe0c8;
+	--muted: #c9ba9c;
 
 	--fg: var(--text);
 	--fg-soft: var(--text-soft);
 	--fg-muted: var(--muted);
 	--accent: var(--gold);
-	--hairline: color-mix(in srgb, var(--gold) 34%, transparent);
+	--hairline: color-mix(in srgb, var(--gold) 38%, transparent);
 	--field-bg: transparent;
 
 	--radius: 12px;
@@ -54,8 +55,11 @@ body {
 	color: var(--text);
 	font-family: var(--font-sans);
 	font-size: 16px;
-	line-height: 1.55;
+	font-weight: 400;
+	line-height: 1.6;
+	letter-spacing: 0.01em;
 	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
 }
 
 html:has([data-overlay]:not(.is-gone)),
@@ -85,9 +89,10 @@ body::after {
 	content: '';
 	position: fixed;
 	inset: 0;
-	z-index: 70;
+	/* Debajo del overlay VIP (50) y del mute (40): no ensucia las letras */
+	z-index: 30;
 	pointer-events: none;
-	opacity: 0.1;
+	opacity: 0.06;
 	mix-blend-mode: overlay;
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 	background-size: 180px 180px;
@@ -416,15 +421,17 @@ textarea {
 	width: min(100%, 22rem);
 	text-align: center;
 	position: relative;
+	isolation: isolate;
 	z-index: 3;
-	padding: 1.4rem 1rem 1.2rem;
+	padding: 1.55rem 1.2rem 1.4rem;
 	border-radius: 16px;
-	background: rgba(10, 8, 6, 0.92);
-	border: 1px solid color-mix(in srgb, var(--gold) 48%, transparent);
+	/* Placa sólida: el print queda detrás de la tarjeta, no dentro del texto */
+	background: #0a0806;
+	border: 1px solid color-mix(in srgb, var(--gold) 58%, transparent);
 	box-shadow:
-		0 24px 60px rgba(0, 0, 0, 0.65),
-		inset 0 0 0 1px color-mix(in srgb, var(--leopard) 22%, transparent);
-	backdrop-filter: blur(10px);
+		0 28px 70px rgba(0, 0, 0, 0.78),
+		0 0 0 8px rgba(5, 5, 5, 0.35),
+		inset 0 0 0 1px color-mix(in srgb, var(--gold-soft) 16%, transparent);
 	will-change: transform, opacity;
 }
 
@@ -450,7 +457,11 @@ html:has([data-overlay]:not(.is-gone)) .audio-hint {
 
 	[data-overlay]:not(.is-ready):not(.is-gone) .overlay-card {
 		opacity: 0;
-		transform: translateY(18px) scale(0.96);
+		transform: translateY(22px) scale(0.97);
+	}
+
+	.overlay.is-ready:not(.is-opening):not(.is-gone) .overlay-card {
+		opacity: 1;
 	}
 }
 
@@ -464,51 +475,63 @@ html:has([data-overlay]:not(.is-gone)) .audio-hint {
 .kicker {
 	font-family: var(--font-display);
 	font-weight: 700;
-	letter-spacing: 0.28em;
+	letter-spacing: 0.22em;
 	text-transform: uppercase;
-	font-size: 0.95rem;
-	color: var(--accent);
+	font-size: 0.82rem;
+	color: var(--gold-soft);
 	margin: 0 0 0.35rem;
 }
 
+.overlay-kicker {
+	color: #f0d78a;
+}
+
+/* Script solo para el nombre: trazo fino + contraste forzado */
 .script {
 	font-family: var(--font-script);
 	font-weight: 400;
 	text-transform: none;
-	line-height: 0.95;
-	letter-spacing: 0.01em;
-	color: var(--text);
+	line-height: 1.05;
+	letter-spacing: 0.02em;
+	color: #fff8ec;
 	text-wrap: balance;
+	paint-order: stroke fill;
+	-webkit-text-stroke: 0.45px rgba(255, 248, 236, 0.55);
+	text-shadow:
+		0 1px 0 rgba(0, 0, 0, 0.55),
+		0 6px 22px rgba(0, 0, 0, 0.7);
 }
 
 .overlay .script {
-	font-size: clamp(3.6rem, 18vw, 5rem);
-	margin: 0.1rem 0 0.25rem;
+	font-size: clamp(3.4rem, 16vw, 4.6rem);
+	margin: 0.15rem 0 0.2rem;
 }
 
 .gold-line {
-	width: 6rem;
+	width: 5.5rem;
 	height: 2px;
-	margin: 0.85rem auto;
+	margin: 0.75rem auto;
 	transform-origin: center;
 	background: linear-gradient(90deg, transparent, var(--gold), #ffe08a, var(--gold), transparent);
 }
 
 .overlay-copy {
 	margin: 0 auto;
-	max-width: 26ch;
+	max-width: 28ch;
 	font-size: 1.05rem;
+	font-weight: 500;
+	line-height: 1.45;
 	color: var(--text-soft);
 }
 
 .overlay-welcome {
 	margin: 1rem 0 0;
-	font-family: var(--font-display);
+	font-family: var(--font-sans);
 	font-weight: 600;
-	font-size: 0.95rem;
+	font-size: 0.8rem;
 	letter-spacing: 0.16em;
 	text-transform: uppercase;
-	color: var(--gold-soft);
+	color: #f0d78a;
 }
 
 .overlay-actions {
@@ -583,9 +606,10 @@ html:has([data-overlay]:not(.is-gone)) .audio-hint {
 	padding: 0.75rem 1.4rem;
 	border-radius: 6px;
 	border: 1px solid var(--gold);
+	font-family: var(--font-sans);
 	font-weight: 700;
-	font-size: 0.9rem;
-	letter-spacing: 0.1em;
+	font-size: 0.84rem;
+	letter-spacing: 0.12em;
 	text-transform: uppercase;
 	text-decoration: none;
 	cursor: pointer;
@@ -677,47 +701,50 @@ html:has([data-overlay]:not(.is-gone)) .audio-hint {
 
 .hero .kicker {
 	color: var(--gold);
-	font-size: 1.15rem;
-	margin-bottom: 0.2rem;
+	font-size: 0.9rem;
+	margin-bottom: 0.35rem;
+	text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
 }
 
 .hero .script {
-	font-family: var(--font-script);
-	font-weight: 400;
-	text-transform: none;
-	font-size: clamp(3.4rem, 17vw, 5rem);
-	margin: 0 0 0.6rem;
-	text-shadow: 0 6px 30px rgba(0, 0, 0, 0.7);
+	font-size: clamp(3.5rem, 16vw, 5.2rem);
+	margin: 0 0 0.55rem;
+	text-shadow:
+		0 1px 0 rgba(0, 0, 0, 0.65),
+		0 8px 32px rgba(0, 0, 0, 0.8);
 }
 
 .hero-band {
-	width: min(12rem, 60%);
-	height: 3px;
-	margin: 0 auto 0.9rem;
+	width: min(11rem, 55%);
+	height: 2px;
+	margin: 0 auto 0.95rem;
 	border-radius: 999px;
-	background: linear-gradient(90deg, transparent, var(--gold), var(--leopard), var(--gold), transparent);
+	background: linear-gradient(90deg, transparent, var(--gold), #ffe08a, var(--gold), transparent);
 }
 
 .hero-phrase,
 .hero-date {
-	margin: 0.2rem 0;
+	margin: 0.25rem 0;
 }
 
 .hero-phrase {
-	font-size: 1.15rem;
+	font-size: 1.08rem;
 	font-weight: 500;
+	line-height: 1.45;
 	max-width: 28ch;
 	margin-inline: auto;
 	color: var(--text);
+	text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
 }
 
 .hero-date {
-	font-family: var(--font-display);
+	font-family: var(--font-sans);
 	font-weight: 600;
-	font-size: 1.15rem;
+	font-size: 0.8rem;
 	letter-spacing: 0.16em;
 	text-transform: uppercase;
 	color: var(--gold-soft);
+	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
 }
 
 .countdown {
@@ -738,16 +765,18 @@ html:has([data-overlay]:not(.is-gone)) .audio-hint {
 .countdown-value {
 	display: block;
 	font-family: var(--font-display);
-	font-weight: 800;
+	font-weight: 700;
 	font-variant-numeric: tabular-nums;
-	font-size: 2.3rem;
+	font-size: 2.05rem;
 	line-height: 1;
 	color: var(--gold-soft);
 }
 
 .countdown-label {
-	font-size: 0.68rem;
-	letter-spacing: 0.16em;
+	font-family: var(--font-sans);
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
 	color: var(--text-soft);
 }
@@ -773,12 +802,12 @@ html:has([data-overlay]:not(.is-gone)) .audio-hint {
 
 .section-title {
 	font-family: var(--font-display);
-	font-weight: 800;
+	font-weight: 700;
 	text-transform: uppercase;
-	letter-spacing: 0.03em;
-	font-size: 2.7rem;
-	line-height: 0.98;
-	margin: 0.35rem 0 0.7rem;
+	letter-spacing: 0.04em;
+	font-size: clamp(2rem, 8vw, 2.45rem);
+	line-height: 1.05;
+	margin: 0.35rem 0 0.65rem;
 	text-align: center;
 	color: var(--fg);
 }
@@ -791,6 +820,8 @@ html:has([data-overlay]:not(.is-gone)) .audio-hint {
 .lede {
 	text-align: center;
 	color: var(--fg-soft);
+	font-weight: 500;
+	line-height: 1.5;
 	margin: 0 auto 1.3rem;
 	max-width: 34ch;
 }
@@ -837,8 +868,9 @@ html:has([data-overlay]:not(.is-gone)) .audio-hint {
 .gift-box,
 .rsvp-card {
 	--fg: var(--ink);
-	--fg-soft: #33436e;
-	--fg-muted: #5a678c;
+	/* Soft cálido (no azul de otra paleta) sobre papel champagne */
+	--fg-soft: #4a3c28;
+	--fg-muted: #6b5a42;
 	--accent: var(--gold-ink);
 	--hairline: color-mix(in srgb, var(--navy) 24%, transparent);
 	--field-bg: #fffdf6;
@@ -875,11 +907,11 @@ html:has([data-overlay]:not(.is-gone)) .audio-hint {
 }
 
 .story-card .kicker {
-	font-size: 2.3rem;
-	font-weight: 800;
-	letter-spacing: 0.06em;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.2em;
 	line-height: 1;
-	margin: 0 0 0.25rem;
+	margin: 0 0 0.45rem;
 }
 
 .story-card h3,
@@ -889,9 +921,9 @@ html:has([data-overlay]:not(.is-gone)) .audio-hint {
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.03em;
-	font-size: 1.7rem;
-	line-height: 1;
-	margin: 0 0 0.4rem;
+	font-size: clamp(1.35rem, 5.5vw, 1.65rem);
+	line-height: 1.08;
+	margin: 0 0 0.45rem;
 	color: var(--fg);
 }
 
@@ -900,6 +932,8 @@ html:has([data-overlay]:not(.is-gone)) .audio-hint {
 .place-card p,
 .dress-card p {
 	margin: 0;
+	font-weight: 500;
+	line-height: 1.55;
 	color: var(--fg-soft);
 }
 
@@ -955,36 +989,38 @@ html:has([data-overlay]:not(.is-gone)) .audio-hint {
 
 .timeline-time {
 	font-family: var(--font-display);
-	font-weight: 800;
+	font-weight: 700;
 	font-variant-numeric: tabular-nums;
-	font-size: 2rem;
+	font-size: 1.75rem;
 	line-height: 1;
 	margin: 0;
 	color: var(--text);
 }
 
 .timeline-label {
-	margin: 0.1rem 0 0;
+	margin: 0.15rem 0 0;
+	font-family: var(--font-sans);
 	color: var(--gold-soft);
 	font-weight: 600;
-	font-size: 0.85rem;
-	letter-spacing: 0.16em;
+	font-size: 0.78rem;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
 }
 
 .meta {
 	display: grid;
-	gap: 0.15rem;
+	gap: 0.2rem;
 	margin: 0.85rem 0 1.1rem;
 	font-size: 0.95rem;
+	font-weight: 500;
 	color: var(--fg-soft);
 }
 
 .meta strong {
 	font-family: var(--font-display);
-	font-weight: 800;
-	font-size: 2.2rem;
-	line-height: 1;
+	font-weight: 700;
+	font-size: 2rem;
+	line-height: 1.05;
 	color: var(--fg);
 }
 
@@ -1140,8 +1176,8 @@ html:has([data-overlay]:not(.is-gone)) .audio-hint {
 	text-align: left;
 	font-family: var(--font-display);
 	font-weight: 700;
-	font-size: 1.7rem;
-	line-height: 1.05;
+	font-size: clamp(1.35rem, 5vw, 1.6rem);
+	line-height: 1.12;
 	color: var(--fg);
 	max-width: none;
 }
@@ -1371,10 +1407,10 @@ textarea {
 
 .thanks-script {
 	font-family: var(--font-display);
-	font-weight: 900;
+	font-weight: 700;
 	text-transform: uppercase;
-	font-size: clamp(2.2rem, 10vw, 2.9rem);
-	line-height: 0.95;
+	font-size: clamp(1.9rem, 8vw, 2.5rem);
+	line-height: 1.05;
 	margin: 0.15rem 0 0.55rem;
 	color: var(--fg);
 }
@@ -1382,6 +1418,7 @@ textarea {
 .thanks-note {
 	margin: 0 0 1rem;
 	font-size: 1.02rem;
+	font-weight: 500;
 	color: var(--fg-soft);
 }
 
@@ -1394,35 +1431,38 @@ textarea {
 
 .hosts {
 	margin: 0.4rem 0 1.2rem;
-	font-size: 0.8rem;
-	letter-spacing: 0.18em;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
 	text-transform: uppercase;
 	color: var(--muted);
 }
 
 .hosts strong {
+	display: block;
+	margin-top: 0.35rem;
 	font-family: var(--font-display);
 	font-weight: 700;
-	font-size: 1.5rem;
-	letter-spacing: 0.06em;
+	font-size: 1.35rem;
+	letter-spacing: 0.04em;
+	text-transform: none;
 	color: var(--text);
 }
 
 .hashtag {
 	font-family: var(--font-display);
-	font-weight: 900;
-	font-size: 2.6rem;
-	line-height: 1;
-	letter-spacing: 0.04em;
+	font-weight: 700;
+	font-size: clamp(2rem, 9vw, 2.4rem);
+	line-height: 1.05;
+	letter-spacing: 0.03em;
 	margin: 0 0 0.6rem;
-	background: linear-gradient(100deg, var(--gold) 0%, #ffe08a 45%, var(--gold-soft) 60%, var(--gold) 100%);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
+	color: var(--gold-soft);
 }
 
 .closing {
 	font-size: 1.05rem;
+	font-weight: 500;
+	line-height: 1.5;
 	margin: 0.3rem auto 1.3rem;
 	max-width: 30ch;
 	color: var(--text-soft);
@@ -1513,20 +1553,20 @@ textarea {
 	}
 
 	.hero .kicker {
-		font-size: 1.1rem;
+		font-size: 0.95rem;
 	}
 
 	.hero .script {
-		font-size: clamp(4.4rem, 7vw, 6.8rem);
+		font-size: clamp(4.2rem, 6.5vw, 6.2rem);
 	}
 
 	.hero-band {
 		margin-inline: auto;
-		width: 12rem;
+		width: 11rem;
 	}
 
 	.hero-phrase {
-		font-size: 1.35rem;
+		font-size: 1.2rem;
 		margin-inline: auto;
 	}
 
@@ -1537,7 +1577,7 @@ textarea {
 	}
 
 	.countdown-value {
-		font-size: 2.6rem;
+		font-size: 2.3rem;
 	}
 
 	.places-row {
@@ -1577,10 +1617,10 @@ textarea {
 
 	.gallery-track {
 		display: grid;
-		grid-template-columns: 1.2fr 1fr 1fr;
-		grid-template-rows: repeat(2, minmax(13.5rem, 1fr));
-		min-height: 38rem;
-		gap: 1.05rem;
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: repeat(2, minmax(16rem, 1fr));
+		min-height: 34rem;
+		gap: 1rem;
 		overflow: visible;
 		scroll-snap-type: none;
 		margin: 0;
@@ -1598,11 +1638,6 @@ textarea {
 		display: block;
 		width: 100%;
 		height: 100%;
-	}
-
-	.slide:nth-child(1) {
-		grid-column: 1;
-		grid-row: 1 / 3;
 	}
 
 	.slide img {

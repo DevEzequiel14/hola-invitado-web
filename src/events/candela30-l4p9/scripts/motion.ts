@@ -32,7 +32,9 @@ export function playOverlayIntro() {
 	if (seam) gsap.set(seam, { opacity: 0 });
 	if (floor) gsap.set(floor, { opacity: 0 });
 	gsap.set('.runway-spot', { opacity: 0, scale: 0.72 });
-	gsap.set(card, { opacity: 0, y: 18, scale: 0.96 });
+	/* Card siempre opaca al aparecer: el fade de opacity dejaba el print
+	   atravesando las letras. Solo animamos posición/escala. */
+	gsap.set(card, { y: 22, scale: 0.97 });
 	overlay.classList.add('is-ready');
 
 	const tl = gsap.timeline({
@@ -41,7 +43,7 @@ export function playOverlayIntro() {
 			if (curtains) gsap.set(curtains, { clearProps: 'opacity,transform,filter' });
 			if (seam) gsap.set(seam, { clearProps: 'opacity' });
 			if (floor) gsap.set(floor, { clearProps: 'opacity' });
-			gsap.set(card, { clearProps: 'opacity,transform' });
+			gsap.set(card, { clearProps: 'transform' });
 		},
 	});
 
@@ -59,7 +61,12 @@ export function playOverlayIntro() {
 		.to('.runway-spot', { opacity: 0.9, scale: 1, duration: 1.45, ease: 'power2.out' }, 0.15)
 		.to(floor, { opacity: 1, duration: 1.1 }, 0.2)
 		.to(seam, { opacity: 0.85, duration: 0.9, ease: 'power2.inOut' }, 0.45)
-		.to(card, { opacity: 1, y: 0, scale: 1, duration: 0.75 }, 0.7);
+		.fromTo(
+			card,
+			{ y: 22, scale: 0.97 },
+			{ y: 0, scale: 1, duration: 0.75, ease: 'power3.out' },
+			0.7,
+		);
 }
 
 export function playPageMotion() {

@@ -124,11 +124,6 @@ export const party = {
 			src: '04-wave.webp',
 			alt: 'Tela animal print ondulada con brillo suave',
 		},
-		{
-			id: 'satin',
-			src: '05-satin.webp',
-			alt: 'Satén animal print con pliegues profundos',
-		},
 	],
 	heroAlt: 'Rollos de tela animal print apilados, clima de pasarela',
 	menus: ['Asado', 'Vegetariano', 'Sin TACC'] as const,
