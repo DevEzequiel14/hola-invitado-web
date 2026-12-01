@@ -15,11 +15,11 @@ export const waMessages = {
   esencial: "Hola, quiero consultar por una invitación Esencial de HolaInvitado.",
   premium: "Hola, quiero consultar por una invitación Premium de HolaInvitado.",
   uno: "Hola, vi la muestra de cumple infantil (/uno) y quiero una invitación así.",
-  quince: "Hola, vi los 15 de Valentina (/valentina15-n4w8) y quiero una invitación así.",
+  quince: "Hola, vi los 15 de Valentina (/valentina15-n4w8) y quiero una invitación Premium así.",
   casamiento:
-    "Hola, vi el casamiento de Sofía y Mateo (/sofiamateo-m4q7) y quiero una invitación así.",
+    "Hola, vi el casamiento de Sofía y Mateo (/sofiamateo-m4q7) y quiero una invitación Premium así.",
   giuliano:
-    "Hola, vi el añito de Giuliano (/giuliano1-k8n2) y quiero una invitación así, para un cumple infantil.",
+    "Hola, vi el añito de Giuliano (/giuliano1-k8n2) y quiero una invitación Esencial así, para un cumple infantil.",
   federico:
     "Hola, vi los 18 de Federico (/federico18-n3x8) y quiero una invitación Esencial así.",
   eduardo:
@@ -92,7 +92,7 @@ export const cardFeatures = {
     ],
     [
       { name: "Regalos" },
-      { name: "Lista ficticia", detail: "Sugerir regalos sin decirlo tan directo" },
+      { name: "Regalos sugeridos", detail: "Sin decirlo tan directo" },
       { name: "Instagram" },
       { name: "Álbum de fotos" },
     ],
@@ -104,7 +104,7 @@ const desde = (price: string) => price.replace(/^Desde\s+/, "desde ");
 export const faqs = [
   {
     q: "¿Cuánto sale?",
-    a: `Esencial ${desde(plans.esencial.price)}. Premium ${desde(plans.premium.price)}. Es un piso: lo que sumes a la fiesta, se agrega.`,
+    a: `Esencial ${desde(plans.esencial.price)}. Premium ${desde(plans.premium.price)}. Es el mínimo: si la fiesta pide más secciones, se suma.`,
   },
   {
     q: "¿Qué te tengo que mandar?",
@@ -120,7 +120,7 @@ export const faqs = [
   },
   {
     q: "¿Con cuánta anticipación hay que hablar?",
-    a: "Cuando tengas la fecha, escribime. Si la fiesta es ya, también.",
+    a: "Con dos semanas alcanza para una Esencial. Si hay muchas fotos, clave o animación, mejor con un mes. Si la fiesta es ya, escribime igual.",
   },
   {
     q: "¿Hace falta saber de computadoras?",

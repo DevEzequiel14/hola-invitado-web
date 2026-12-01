@@ -152,14 +152,8 @@ textarea {
   background: var(--champagne);
 }
 
-html.brand-motion:not(.is-ready) .hero-ticket > * {
+html.brand-motion:not(.is-ready) .phone-hero {
   opacity: 0;
-}
-
-html.brand-motion:not(.is-ready):has(.hero) .wa-fab {
-  opacity: 0;
-  pointer-events: none;
-  transform: scale(0.86);
 }
 
 .hero {
@@ -447,6 +441,18 @@ html.brand-motion:not(.is-ready):has(.hero) .wa-fab {
 .phone-meta span {
   color: var(--champagne);
   font-size: 0.95rem;
+}
+
+.phone-meta .phone-plan {
+  color: var(--champagne);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+
+.phone-meta .phone-note {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
 }
 
 .phone-line {
@@ -1160,7 +1166,7 @@ html.brand-motion:not(.is-ready):has(.hero) .wa-fab {
   }
 
   .phone-line .phone {
-    width: 9.4rem;
+    width: 8.6rem;
   }
 
   .phone-line .phone-shell {

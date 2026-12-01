@@ -5,11 +5,13 @@ interface Props {
   alt: string;
   label: string;
   name: string;
+  plan?: string;
+  note?: string;
   featured?: boolean;
   bridge?: "from" | "to" | "in";
 }
 
-const { href, src, alt, label, name, featured = false, bridge } = Astro.props;
+const { href, src, alt, label, name, plan, note, featured = false, bridge } = Astro.props;
 ---
 
 <a
@@ -27,5 +29,7 @@ const { href, src, alt, label, name, featured = false, bridge } = Astro.props;
   <span class="phone-meta">
     <strong>{label}</strong>
     <span>{name}</span>
+    {plan ? <span class="phone-plan">{plan}</span> : null}
+    {note ? <span class="phone-note">{note}</span> : null}
   </span>
 </a>
