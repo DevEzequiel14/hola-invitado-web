@@ -180,10 +180,14 @@ const versoParts = cardFeatures.columns.flatMap((column, i) =>
 
     <section class="band band-open" id="planes" aria-labelledby="planes-titulo">
       <h2 id="planes-titulo">Dos formas.</h2>
-      <p>La diferencia es el alcance. El precio lo vemos por WhatsApp.</p>
+      <p>La diferencia es el alcance. Desde es el piso: lo que sumes a la fiesta, se agrega.</p>
       <article class="plan-ticket">
         <div class="plan">
           <h3>{plans.esencial.name}</h3>
+          <p class="price">
+            <span class="price-spoken">{plans.esencial.priceSpoken}</span>
+            <span aria-hidden="true">{plans.esencial.price}</span>
+          </p>
           <p>{plans.esencial.lead}</p>
           <ul>
             {plans.esencial.includes.map((item) => <li>{item}</li>)}
@@ -193,6 +197,10 @@ const versoParts = cardFeatures.columns.flatMap((column, i) =>
         <div class="ticket-perf" aria-hidden="true"></div>
         <div class="plan">
           <h3>{plans.premium.name}</h3>
+          <p class="price">
+            <span class="price-spoken">{plans.premium.priceSpoken}</span>
+            <span aria-hidden="true">{plans.premium.price}</span>
+          </p>
           <p>{plans.premium.lead}</p>
           <ul>
             {plans.premium.includes.map((item) => <li>{item}</li>)}

@@ -39,6 +39,8 @@ export const waMessages = {
 export const plans = {
   esencial: {
     name: "Esencial",
+    price: "Desde $40.000",
+    priceSpoken: "Desde 40.000 pesos",
     lead: "La tarjeta y la confirmación.",
     includes: [
       "Diseño a medida para celular",
@@ -49,6 +51,8 @@ export const plans = {
   },
   premium: {
     name: "Premium",
+    price: "Desde $65.000",
+    priceSpoken: "Desde 65.000 pesos",
     lead: "La misma tarjeta, con más de la fiesta.",
     includes: [
       "Todo lo del Esencial",

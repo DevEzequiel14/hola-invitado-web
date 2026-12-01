@@ -950,7 +950,8 @@ html.brand-motion:not(.is-ready):has(.hero) .wa-fab {
   text-transform: uppercase;
 }
 
-.plan h3 + p {
+.plan h3 + p,
+.plan .price + p {
   margin: 0.45rem 0 0;
 }
 
@@ -964,7 +965,21 @@ html.brand-motion:not(.is-ready):has(.hero) .wa-fab {
 }
 
 .price {
+  position: relative;
   font-weight: 700;
+}
+
+.price-spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .gap {

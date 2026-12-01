@@ -31,7 +31,7 @@ No es un constructor self-service ni un marketplace de fiestas. Es un encargo a 
 - Marca, demos y eventos viven en `holainvitados.com` (este repo). El añito de Giuliano está en `/giuliano1-k8n2`. El casamiento de Sofía y Mateo está en `/sofiamateo-m4q7`. Los 15 de Valentina están en `/valentina15-n4w8`. Los 18 de Federico (muestra Esencial neón) están en `/federico18-n3x8`. Los 50 de Eduardo (muestra Premium Boca) están en `/eduardo50-b0ca`. Los 60 de Nicolás (muestra Premium River) están en `/nicolas60-r1v3`. Los 30 de Candela (muestra Premium animal print) están en `/candela30-l4p9`. El bautismo de Pilar (muestra Premium floral/lacre) está en `/pilarbaut-h3k7`. El baby shower de Matilda (muestra Premium mariposas pastel) está en `/matildabb-m7w2`. El cumple de Luna 5 (muestra Premium Stitch tropical) está en `/luna5-s7t2`. `/giuliano`, `/casamiento` y `/quince` redirigen a esas rutas.
 - Contacto de venta: WhatsApp `5493884849767`, con texto prearmado. No hay formulario web de leads.
 - Instagram en el pie: [holainvitado](https://www.instagram.com/holainvitado/). Solo link, sin embed.
-- Precio: no se publica un número fijo en la landing. Los planes Esencial y Premium se consultan por WhatsApp para ajustar alcance y presupuesto.
+- Precio: en la landing, Esencial desde $40.000 y Premium desde $65.000. Es un piso y lo que el cliente suma se agrega. El cierre sigue por WhatsApp.
 - Eventos reales: ruta `/nombreedad-codigo` (código de 4 letras o números). Giuliano, el casamiento de Sofía y Mateo y los 15 de Valentina son ejemplos públicos e indexables. Los clientes pagos siguientes van `noindex`, RSVP a Google Sheet.
 
 ## Capabilities and Constraints
