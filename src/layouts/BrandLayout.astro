@@ -1,5 +1,5 @@
 ---
-import { brand, instagram, waMessages } from "../data/site";
+import { brand, instagram, siteUrl, waMessages } from "../data/site";
 import { whatsappUrl } from "../lib/whatsapp";
 import Aurora from "../components/Aurora.astro";
 import BrandMark from "../components/BrandMark.astro";
@@ -13,7 +13,7 @@ interface Props {
 
 const {
   title = `${brand} — invitaciones digitales para tu fiesta`,
-  description = "Invitación digital para casamiento, quince o cumple. Los invitados recorren la tarjeta y confirman si van. Pedí presupuesto por WhatsApp.",
+  description = "Invitación digital para casamiento, quince, cumple, bautismo o baby shower. Los invitados recorren la tarjeta y confirman si van. Pedí presupuesto por WhatsApp.",
 } = Astro.props;
 
 const igHref = instagram
@@ -21,9 +21,24 @@ const igHref = instagram
     ? instagram
     : `https://instagram.com/${instagram.replace(/^@/, "")}`
   : "";
+
+const isHome = Astro.url.pathname === "/";
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: brand,
+  alternateName: "Hola Invitados",
+  url: siteUrl,
+  sameAs: igHref,
+};
 ---
 
 <RootLayout title={title} description={description} themeColor="#1A1512">
+  {
+    isHome && (
+      <script type="application/ld+json" slot="head" set:html={JSON.stringify(organization)} />
+    )
+  }
   <link
     slot="fonts"
     href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,700;1,400&family=Saira+Condensed:wght@600;700&display=swap"

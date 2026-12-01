@@ -99,18 +99,36 @@ export const cardFeatures = {
   ] as const satisfies FeatureItem[][],
 };
 
+const desde = (price: string) => price.replace(/^Desde\s+/, "desde ");
+
 export const faqs = [
   {
+    q: "¿Cuánto sale?",
+    a: `Esencial ${desde(plans.esencial.price)}. Premium ${desde(plans.premium.price)}. Es un piso: lo que sumes a la fiesta, se agrega.`,
+  },
+  {
+    q: "¿Qué te tengo que mandar?",
+    a: "Nombres, fecha, lugar y fotos. Con eso armo el link.",
+  },
+  {
+    q: "¿Los invitados tienen que bajar una app?",
+    a: "No. Les mandás el link y lo abren en el celular.",
+  },
+  {
+    q: "¿Sirve en cualquier provincia?",
+    a: "Sí. La fiesta puede ser en cualquier provincia.",
+  },
+  {
     q: "¿Con cuánta anticipación hay que hablar?",
-    a: "Con dos semanas alcanza para una Esencial. Si hay muchas fotos, clave o animación, mejor con un mes. Si la fiesta es ya, escribime igual.",
+    a: "Cuando tengas la fecha, escribime. Si la fiesta es ya, también.",
   },
   {
     q: "¿Hace falta saber de computadoras?",
     a: "No. Hablamos por WhatsApp, armo el link y te lo mando. Los invitados entran desde el celular.",
   },
   {
-    q: "¿Se puede cambiar un texto después?",
-    a: "Sí. Horario, salón o frase se corrigen en el mismo link.",
+    q: "¿Se puede cambiar algo después?",
+    a: "Sí. Lo cambio en el mismo link.",
   },
   {
     q: "¿Otras personas ven mi fiesta?",
