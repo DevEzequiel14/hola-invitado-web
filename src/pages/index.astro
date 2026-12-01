@@ -32,7 +32,7 @@ const versoParts = cardFeatures.columns.flatMap((column, i) =>
           <h1 data-hand="title">Invitación digital para tu fiesta.</h1>
           <p data-hand="lead">Casamiento, quince o cumple. Un link: la recorren y confirman si van.</p>
           <div class="hero-actions" data-hand="stamps">
-            <a class="btn btn-blue" href={whatsappUrl(waMessages.general)}>Contactame</a>
+            <a class="btn btn-blue" href={whatsappUrl(waMessages.general)} target="_blank" rel="noreferrer"><span>Pedir la mía por <span>WhatsApp</span></span></a>
             <a class="btn btn-ghost" href="#tarjetas">Ver las fiestas</a>
           </div>
         </div>
@@ -188,7 +188,7 @@ const versoParts = cardFeatures.columns.flatMap((column, i) =>
           <ul>
             {plans.esencial.includes.map((item) => <li>{item}</li>)}
           </ul>
-          <a class="btn btn-gold" href={whatsappUrl(waMessages.esencial)}>Consultar Esencial</a>
+          <a class="btn btn-gold" href={whatsappUrl(waMessages.esencial)} target="_blank" rel="noreferrer">Consultar Esencial</a>
         </div>
         <div class="ticket-perf" aria-hidden="true"></div>
         <div class="plan">
@@ -197,7 +197,7 @@ const versoParts = cardFeatures.columns.flatMap((column, i) =>
           <ul>
             {plans.premium.includes.map((item) => <li>{item}</li>)}
           </ul>
-          <a class="btn btn-blue" href={whatsappUrl(waMessages.premium)}>Consultar Premium</a>
+          <a class="btn btn-blue" href={whatsappUrl(waMessages.premium)} target="_blank" rel="noreferrer">Consultar Premium</a>
         </div>
       </article>
     </section>
@@ -220,7 +220,7 @@ const versoParts = cardFeatures.columns.flatMap((column, i) =>
       <article class="ticket">
         <h2 id="cierre">Contame de tu fiesta.</h2>
         <p>Escribime. Armamos la invitación, te paso el link y listo.</p>
-        <a class="btn btn-pink" href={whatsappUrl(waMessages.general)}>Contactame</a>
+        <a class="btn btn-pink" href={whatsappUrl(waMessages.general)} target="_blank" rel="noreferrer"><span>Pedir la mía por <span>WhatsApp</span></span></a>
       </article>
     </section>
   </main>

@@ -261,6 +261,36 @@ html.brand-motion:not(.is-ready):has(.hero) .wa-fab {
   gap: 0.7rem;
 }
 
+.hero-actions[data-hand="stamps"] {
+  container-type: inline-size;
+}
+
+.hero-actions[data-hand="stamps"] > .btn-blue,
+.close .btn-pink {
+  max-width: 100%;
+  min-width: 0;
+  text-align: center;
+  white-space: normal;
+  hyphens: none;
+}
+
+.hero-actions[data-hand="stamps"] > .btn-blue > span,
+.close .btn-pink > span {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hero-actions[data-hand="stamps"] > .btn-blue span span,
+.close .btn-pink span span {
+  white-space: nowrap;
+}
+
+@container (max-width: 24.4rem) {
+  .hero-actions[data-hand="stamps"] > .btn-blue {
+    flex: 0 0 100%;
+  }
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -976,6 +1006,10 @@ html.brand-motion:not(.is-ready):has(.hero) .wa-fab {
 .close .ticket {
   max-width: none;
   padding: 2rem 1.25rem 1.8rem;
+}
+
+.close .btn-pink {
+  width: max-content;
 }
 
 .close h2 {
