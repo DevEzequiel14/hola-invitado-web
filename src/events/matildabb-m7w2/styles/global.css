@@ -359,18 +359,6 @@ textarea {
 	pointer-events: none;
 }
 
-.overlay-lace {
-	position: absolute;
-	left: 10%;
-	right: 10%;
-	top: 0;
-	height: 28px;
-	background: url('/events/matildabb-m7w2/lace-edge.webp') center / cover no-repeat;
-	opacity: 0.55;
-	pointer-events: none;
-	mask-image: linear-gradient(180deg, #000 40%, transparent);
-}
-
 .overlay-wash {
 	position: absolute;
 	width: min(52vw, 280px);
@@ -635,19 +623,20 @@ html:has([data-overlay]:not(.is-gone)) .audio-hint {
 
 .hero-photo {
 	object-fit: cover;
-	object-position: center 40%;
+	object-position: center 28%;
 }
 
-/* Velo crema: la foto se funde con la invitación, nunca se oscurece */
+/* Velo crema solo abajo: lectura limpia, sin franja a mitad */
 .hero-shade {
 	position: absolute;
 	inset: 0;
 	background: linear-gradient(
 		180deg,
-		color-mix(in srgb, var(--cream) 30%, transparent) 0%,
-		transparent 24%,
-		color-mix(in srgb, var(--cream) 62%, transparent) 52%,
-		color-mix(in srgb, var(--cream) 94%, transparent) 76%,
+		transparent 0%,
+		transparent 48%,
+		color-mix(in srgb, var(--cream) 35%, transparent) 62%,
+		color-mix(in srgb, var(--cream) 78%, transparent) 78%,
+		color-mix(in srgb, var(--cream) 94%, transparent) 90%,
 		var(--cream) 100%
 	);
 }
