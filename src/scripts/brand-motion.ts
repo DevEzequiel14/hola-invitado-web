@@ -69,8 +69,8 @@ function playPhoneBridge() {
   const to = document.querySelector<HTMLElement>(".phone-bridge-to");
   const fromShell = from?.querySelector<HTMLElement>(".phone-shell");
   const toShell = to?.querySelector<HTMLElement>(".phone-shell");
-  const line = document.querySelector<HTMLElement>(".phone-line");
-  const enters = gsap.utils.toArray<HTMLElement>(".phone-bridge-in");
+  const line = document.querySelector<HTMLElement>("#tarjetas > .phone-line");
+  const enters = gsap.utils.toArray<HTMLElement>("#tarjetas > .phone-line > .phone-bridge-in");
 
   if (!from || !to || !fromShell || !toShell || !line) return;
 
@@ -141,6 +141,14 @@ function playPhoneBridge() {
     onUpdate(self) {
       apply(self.progress);
     },
+  });
+}
+
+function watchPhoneMore() {
+  const more = document.querySelector<HTMLDetailsElement>(".phone-more");
+  if (!more) return;
+  more.addEventListener("toggle", () => {
+    ScrollTrigger.refresh();
   });
 }
 
@@ -228,4 +236,5 @@ export function playBrandMotion() {
   playHero();
   playTears();
   playPhoneBridge();
+  watchPhoneMore();
 }

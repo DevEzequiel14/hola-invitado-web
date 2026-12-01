@@ -429,11 +429,47 @@ html.brand-motion:not(.is-ready):has(.hero) .wa-fab {
 }
 
 .phone-line .phone {
-  width: 10.6rem;
+  width: min(10.6rem, calc((100% - 1.15rem) / 2));
 }
 
 .phone-line .phone-shell {
   width: 100%;
+}
+
+.phone-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+.phone-more > summary {
+  list-style: none;
+}
+
+.phone-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.phone-more > summary::marker {
+  content: "";
+}
+
+.phone-more .is-less {
+  display: none;
+}
+
+.phone-more[open] .is-more {
+  display: none;
+}
+
+.phone-more[open] .is-less {
+  display: inline;
+}
+
+.phone-more .phone-line {
+  align-self: stretch;
+  margin-top: 1.25rem;
 }
 
 .stub-head {
