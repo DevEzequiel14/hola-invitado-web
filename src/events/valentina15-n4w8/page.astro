@@ -17,6 +17,9 @@ import RsvpForm from "./components/RsvpForm.astro";
 import SiteFooter from "./components/SiteFooter.astro";
 import { quince } from "./data/quince";
 import { event, pageDescription, pageTitle, shareImageAlt } from "./event";
+import SampleSaleBar from "../../components/SampleSaleBar.astro";
+import { waMessages } from "../../data/site";
+import { whatsappUrl } from "../../lib/whatsapp";
 import "./styles/global.css";
 
 const audioAvailable = existsSync(
@@ -43,6 +46,7 @@ const audioAvailable = existsSync(
       }
     } catch {}
   </script>
+  <SampleSaleBar href={whatsappUrl(waMessages.quince)} />
   <Overlay audioAvailable={audioAvailable} />
   {audioAvailable ? <AudioToggle audioAvailable /> : null}
   <div class="shell">

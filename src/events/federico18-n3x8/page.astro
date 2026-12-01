@@ -6,6 +6,9 @@ import portada from "./assets/portada.jpg";
 import Divider from "./components/Divider.astro";
 import RsvpForm from "./components/RsvpForm.astro";
 import { event, pageDescription, pageTitle, shareDescription, shareImageAlt, shareTitle } from "./event";
+import SampleSaleBar from "../../components/SampleSaleBar.astro";
+import { waMessages } from "../../data/site";
+import { whatsappUrl } from "../../lib/whatsapp";
 import "./styles.css";
 
 const storageKey = `${event.slug}-rsvp`;
@@ -33,6 +36,7 @@ const storageKey = `${event.slug}-rsvp`;
       }
     } catch {}
   </script>
+  <SampleSaleBar href={whatsappUrl(waMessages.federico)} />
   <main class="page" id="contenido">
     <header class="hero" data-invite-open>
       <div class="hero-photo">
