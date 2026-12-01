@@ -18,7 +18,10 @@ const heroSrc = `/events/pilarbaut-h3k7/gallery/01-flores.webp`;
 		<p class="script hero-reveal">{baptism.honoree.firstName}</p>
 		<p class="hero-phrase hero-reveal">{baptism.phrase}</p>
 		<p class="hero-date hero-reveal">{baptism.date.label}</p>
-		<p class="hero-hosts hero-reveal">{baptism.hosts.inviteLine}</p>
+		<p class="hero-hosts hero-reveal">
+			<span class="hero-hosts-parents">{baptism.hosts.parentsLine}</span>
+			<span class="hero-hosts-gods">junto a los padrinos {baptism.hosts.godparentsLine}</span>
+		</p>
 		<div
 			class="countdown hero-reveal"
 			data-countdown

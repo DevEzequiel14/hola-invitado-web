@@ -19,31 +19,23 @@ export function playOverlayIntro() {
 
 	const pieces = card.children;
 	gsap.set(pieces, { opacity: 0, y: 16 });
-	gsap.set('.overlay .gold-line', { scaleX: 0, y: 0 });
-	gsap.set('.overlay .monogram', { scale: 0.88, y: 0 });
+	gsap.set('.overlay .wax-seal', { scale: 0.86 });
+	gsap.set('.seal-still', { scale: 1.1 });
 	overlay.classList.add('is-ready');
 
-	const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-	tl.to('.overlay .monogram', { opacity: 1, scale: 1, y: 0, duration: 0.95 }, 0.12)
-		.to('.overlay-kicker', { opacity: 1, y: 0, duration: 0.5 }, '-=0.45')
-		.to('.overlay .script', { opacity: 1, y: 0, duration: 0.75 }, '-=0.32')
-		.to('.overlay .gold-line', { opacity: 1, scaleX: 1, duration: 0.7, ease: 'power2.inOut' }, '-=0.45')
+	const tl = gsap.timeline({
+		defaults: { ease: 'power3.out' },
+		onComplete: () => {
+			gsap.set(pieces, { clearProps: 'opacity,transform' });
+			gsap.set('.overlay .wax-seal', { clearProps: 'transform' });
+		},
+	});
+	tl.to('.seal-still', { scale: 1.04, duration: 1.6, ease: 'power1.out' }, 0)
+		.to('.seal-hit', { opacity: 1, y: 0, duration: 0.95 }, 0.1)
+		.to('.overlay .wax-seal', { scale: 1, duration: 0.95 }, 0.1)
+		.to('.overlay .script', { opacity: 1, y: 0, duration: 0.75 }, '-=0.35')
 		.to('.overlay-copy', { opacity: 1, y: 0, duration: 0.55 }, '-=0.35')
-		.to('.overlay-welcome', { opacity: 1, y: 0, duration: 0.55 }, '-=0.35')
 		.to('.overlay-actions', { opacity: 1, y: 0, duration: 0.55 }, '-=0.28');
-
-	gsap.from('.envelope-flap-wrap', {
-		y: -36,
-		opacity: 0,
-		duration: 1.1,
-		ease: 'power3.out',
-	});
-	gsap.from('.envelope-pocket', {
-		y: 24,
-		opacity: 0,
-		duration: 1,
-		ease: 'power3.out',
-	});
 }
 
 export function playPageMotion() {
@@ -175,24 +167,39 @@ export function playOverlayExit(overlay: HTMLElement, onReveal: () => void) {
 		return;
 	}
 
-	const flap = overlay.querySelector<HTMLElement>('[data-envelope-flap]');
+	const seal = overlay.querySelector<HTMLElement>('.wax-seal');
 	const card = overlay.querySelector<HTMLElement>('.overlay-card');
-	const pocket = overlay.querySelector<HTMLElement>('.envelope-pocket');
+	const still = overlay.querySelector<HTMLElement>('.seal-still');
+	const veil = overlay.querySelector<HTMLElement>('.seal-veil');
 	const tl = gsap.timeline({
 		onComplete: finish,
 	});
 
-	if (flap) {
-		tl.to(flap, { rotateX: -128, duration: 0.9, ease: 'power2.inOut' }, 0);
-	}
-	if (pocket) {
-		tl.to(pocket, { y: 40, opacity: 0, duration: 0.7, ease: 'power2.in' }, 0.05);
+	if (seal) {
+		tl.to(
+			seal,
+			{
+				scale: 1.35,
+				rotate: 8,
+				opacity: 0,
+				filter: 'blur(6px) brightness(1.35)',
+				duration: 0.7,
+				ease: 'power2.in',
+			},
+			0,
+		);
 	}
 	if (card) {
-		tl.to(card, { y: -26, opacity: 0, duration: 0.7, ease: 'power2.in' }, 0.12);
+		tl.to(card, { y: -18, opacity: 0, duration: 0.55, ease: 'power2.in' }, 0.08);
 	}
-	tl.to(overlay, { opacity: 0, duration: 1.15, ease: 'power2.inOut' }, 0.18);
-	tl.call(onReveal, undefined, 0.48);
+	if (still) {
+		tl.to(still, { scale: 1.12, opacity: 0.35, duration: 0.9, ease: 'power2.inOut' }, 0.05);
+	}
+	if (veil) {
+		tl.to(veil, { opacity: 0, duration: 0.7, ease: 'power1.out' }, 0.12);
+	}
+	tl.to(overlay, { opacity: 0, duration: 0.85, ease: 'power2.inOut' }, 0.22);
+	tl.call(onReveal, undefined, 0.4);
 }
 
 export function playPaneMotion(pane: HTMLElement) {

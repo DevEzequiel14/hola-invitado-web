@@ -146,7 +146,7 @@ export const baptism = {
 		},
 	],
 	heroAlt:
-		'Sobre crema sellado con lacre dorado sobre lino, vela y encaje, muestra ilustrativa del bautismo de Pilar',
+		'Flores blancas y eucalipto sobre lino, con lacre dorado, muestra ilustrativa del bautismo de Pilar',
 	menus: ['Menú completo', 'Vegetariano', 'Sin TACC'] as const,
 	storage: {
 		audio: 'pilarbaut-h3k7-audio',
