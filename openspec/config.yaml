@@ -1,0 +1,69 @@
+schema: spec-driven
+strict_tdd: false
+
+context: |
+  Tech stack: Astro 7 (Node >=22.12), TypeScript strict via astro/tsconfigs/strict, Vercel adapter, GSAP.
+  Product: HolaInvitado brand site + custom event invitation packages at src/events/<slug>/ on holainvitados.com.
+  Architecture: Astro pages/routes, event packages, RSVP API (Sheets webhook + Upstash rate limit + Turnstile), WhatsApp sales channel.
+  Testing: No workspace test runner or scripts detected; Strict TDD disabled until a workspace-wide test command exists.
+  Style: AGENTS.md/CLAUDE.md Astro guidance; PRODUCT.md + DESIGN.md for product/brand; Spanish rioplatense public copy.
+
+projects:
+  - path: .
+    name: hola-invitado-web
+    stack: Astro 7 + TypeScript + Vercel
+    test_command: ""
+    coverage_command: ""
+    lint_command: ""
+    typecheck_command: ""
+    format_command: ""
+    build_command: npm run build
+
+testing:
+  strict_tdd: false
+  detected: "2026-12-09"
+  projects:
+    - path: .
+      stack: Astro 7 + TypeScript + Vercel
+      test_command: ""
+      framework: ""
+      layers:
+        unit: false
+        integration: false
+        e2e: false
+      coverage_command: ""
+      quality:
+        linter: ""
+        type_checker: ""
+        formatter: ""
+  notes: |
+    No npm test script, no vitest/jest/playwright/cypress deps, no eslint/prettier/biome config.
+    Fallback: strict_tdd false because no explicit workspace-level test command covers the in-scope project.
+    Downstream apply/verify should use npm run build until a real test command is added.
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+    - Keep brand/product constraints from PRODUCT.md in scope decisions
+  specs:
+    - Use Given/When/Then for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+  design:
+    - Document event-package and RSVP boundaries when touched
+    - Include sequence diagrams for RSVP / rate-limit / Sheets flows
+  tasks:
+    - Group by phase, use hierarchical numbering
+    - Keep tasks completable in one session
+  apply:
+    guidelines:
+      - Follow existing Astro event-package patterns under src/events/
+      - Prefer npm run build as the default verification gate until tests exist
+      - Use astro dev --background for local server work per AGENTS.md
+    tdd: false
+    test_command: ""
+  verify:
+    test_command: ""
+    build_command: npm run build
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas

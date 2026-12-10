@@ -1,0 +1,51 @@
+# Event Packages Specification
+
+## Purpose
+
+AS-IS packages under `src/events/<slug>/`.
+
+## Requirements
+
+### Requirement: Package directory shape
+
+MUST have `event.ts` (slug, SEO/meta, `indexable`, `rsvpClosesIso`) and `page.astro` in `EventLayout`. SHOULD include local components/styles/scripts.
+
+#### Scenario: Package present
+
+- GIVEN event slug
+- WHEN inspecting `src/events/<slug>/`
+- THEN `event.ts` and `page.astro` MUST exist
+
+### Requirement: Thin route shim
+
+`src/pages/<slug>.astro` MUST only render the package page.
+
+#### Scenario: Route delegates
+
+- GIVEN `giuliano1-k8n2`
+- WHEN rendered
+- THEN package `page.astro` MUST render
+
+### Requirement: Skin isolation
+
+MUST NOT inherit BrandLayout/`brand.css`. MUST NOT cross-list other parties.
+
+#### Scenario: No brand wrap
+
+- GIVEN `/<event-slug>`
+- WHEN rendered
+- THEN BrandLayout MUST NOT wrap
+
+### Requirement: Real RSVP posts to API
+
+Confirmation UIs MUST `fetch('/api/rsvp')` with package slug.
+
+#### Scenario: Guest confirms
+
+- GIVEN registered event RSVP UI
+- WHEN valid submit
+- THEN POST `/api/rsvp` with that slug
+
+## Unknowns
+
+- Shared RSVP client extraction across packages is out of scope; per-package script shape differences are Unknown as a future contract.

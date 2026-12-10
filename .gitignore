@@ -39,4 +39,8 @@ data/rsvps.json
 *.jpg.json
 *.png.json
 
+# SDD local agent cache
+.atl/
+.engram/
+
 .vercel
