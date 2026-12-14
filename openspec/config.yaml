@@ -5,14 +5,14 @@ context: |
   Tech stack: Astro 7 (Node >=22.12), TypeScript strict via astro/tsconfigs/strict, Vercel adapter, GSAP.
   Product: HolaInvitado brand site + custom event invitation packages at src/events/<slug>/ on holainvitados.com.
   Architecture: Astro pages/routes, event packages, RSVP API (Sheets webhook + Upstash rate limit + Turnstile), WhatsApp sales channel.
-  Testing: No workspace test runner or scripts detected; Strict TDD disabled until a workspace-wide test command exists.
+  Testing: Vitest via `npm test` (vitest run, config from Astro getViteConfig); tests in tests/**/*.test.ts. Strict TDD kept disabled by project decision.
   Style: AGENTS.md/CLAUDE.md Astro guidance; PRODUCT.md + DESIGN.md for product/brand; Spanish rioplatense public copy.
 
 projects:
   - path: .
     name: hola-invitado-web
     stack: Astro 7 + TypeScript + Vercel
-    test_command: ""
+    test_command: npm test
     coverage_command: ""
     lint_command: ""
     typecheck_command: ""
@@ -21,15 +21,15 @@ projects:
 
 testing:
   strict_tdd: false
-  detected: "2026-12-09"
+  detected: "2026-12-11"
   projects:
     - path: .
       stack: Astro 7 + TypeScript + Vercel
-      test_command: ""
-      framework: ""
+      test_command: npm test
+      framework: vitest
       layers:
-        unit: false
-        integration: false
+        unit: true
+        integration: true
         e2e: false
       coverage_command: ""
       quality:
@@ -37,9 +37,9 @@ testing:
         type_checker: ""
         formatter: ""
   notes: |
-    No npm test script, no vitest/jest/playwright/cypress deps, no eslint/prettier/biome config.
-    Fallback: strict_tdd false because no explicit workspace-level test command covers the in-scope project.
-    Downstream apply/verify should use npm run build until a real test command is added.
+    npm test runs Vitest once (vitest run) using Astro's getViteConfig so astro:* virtual modules resolve.
+    Tests are hermetic: astro:env/server, Upstash, node:fs/promises and fetch are mocked; no network or real secrets.
+    strict_tdd stays false by project decision even though a workspace test command exists.
 
 rules:
   proposal:
@@ -57,12 +57,12 @@ rules:
   apply:
     guidelines:
       - Follow existing Astro event-package patterns under src/events/
-      - Prefer npm run build as the default verification gate until tests exist
+      - Run npm test and npm run build as verification gates
       - Use astro dev --background for local server work per AGENTS.md
     tdd: false
-    test_command: ""
+    test_command: npm test
   verify:
-    test_command: ""
+    test_command: npm test
     build_command: npm run build
     coverage_threshold: 0
   archive:
