@@ -103,6 +103,7 @@ const storageKey = `${slug}-rsvp`;
 
 <script>
   import gsap from "gsap";
+  import { postRsvp } from "../../../lib/rsvp-client";
 
   const root = document.querySelector("[data-rsvp]");
   const STORAGE_KEY = root instanceof HTMLElement ? (root.dataset.storage ?? "event-rsvp") : "event-rsvp";
@@ -252,10 +253,10 @@ const storageKey = `${slug}-rsvp`;
       if (!(submit instanceof HTMLButtonElement)) return;
       if (!(status instanceof HTMLElement)) return;
 
-      const payload = new FormData(form);
-      const asiste = String(payload.get("asiste") ?? "");
-      const nombre = String(payload.get("nombre") ?? "").trim();
-      const cantidad = Number(payload.get("cantidad") ?? 0);
+      const fd = new FormData(form);
+      const asiste = String(fd.get("asiste") ?? "");
+      const nombre = String(fd.get("nombre") ?? "").trim();
+      const cantidad = Number(fd.get("cantidad") ?? 0);
 
       status.hidden = true;
       lockForm(true);
@@ -263,19 +264,23 @@ const storageKey = `${slug}-rsvp`;
       submit.textContent = "Un segundo…";
 
       try {
-        const res = await fetch("/api/rsvp", {
-          method: "POST",
-          body: payload,
+        const result = await postRsvp({
+          slug: String(fd.get("slug") ?? root.dataset.slug ?? ""),
+          nombre,
+          asiste,
+          cantidad,
+          comentario: String(fd.get("comentario") ?? "").trim(),
+          website: String(fd.get("website") ?? ""),
+          "cf-turnstile-response": String(fd.get("cf-turnstile-response") ?? ""),
         });
-        const data = (await res.json()) as { ok?: boolean; error?: string };
-        if (!res.ok || !data.ok) {
-          if (data.error === "Ya cerramos las confirmaciones.") {
+        if (!result.ok) {
+          if (result.error === "Ya cerramos las confirmaciones.") {
             form.setAttribute("hidden", "");
             closed?.removeAttribute("hidden");
             lockForm(false);
             return;
           }
-          throw new Error(data.error ?? "No se pudo guardar");
+          throw new Error(result.error);
         }
 
         sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ asiste, nombre, cantidad }));
@@ -286,8 +291,7 @@ const storageKey = `${slug}-rsvp`;
         status.className = "status err";
         status.textContent = "Uy, no se pudo enviar. ¿Probamos de nuevo en un ratito?";
         submit.disabled = false;
-        submit.textContent =
-          String(payload.get("asiste")) === "no" ? "Avisar que no voy a poder" : "¡Cuenten conmigo!";
+        submit.textContent = asiste === "no" ? "Avisar que no voy a poder" : "¡Cuenten conmigo!";
       }
     });
   }

@@ -53,6 +53,6 @@ Threat matrix: N/A (no RED threat tasks).
 
 ## Phase 4: PR4 — Family C migration
 
-- [ ] 4.1 Migrate inline FormData submit in `src/events/federico18-n3x8/components/RsvpForm.astro` to `postRsvp` (JSON default).
-- [ ] 4.2 Same for `src/events/giuliano1-k8n2/components/RsvpForm.astro`.
-- [ ] 4.3 Gate PR4: `npm test` + `npm run build`. Confirm `src/pages/api/rsvp.ts` / `src/lib/rsvp.ts` (read-only) unchanged.
+- [x] 4.1 Migrate inline FormData submit in `src/events/federico18-n3x8/components/RsvpForm.astro` to `postRsvp` (JSON default).
+- [x] 4.2 Same for `src/events/giuliano1-k8n2/components/RsvpForm.astro`.
+- [x] 4.3 Gate PR4: `npm test` + `npm run build`. Confirm `src/pages/api/rsvp.ts` / `src/lib/rsvp.ts` (read-only) unchanged.
