@@ -48,8 +48,8 @@ Threat matrix: N/A (no RED threat tasks).
 
 ## Phase 3: PR3 — Family B migration
 
-- [ ] 3.1 Replace local submit in `src/events/valentina15-n4w8/scripts/client.ts` with `postRsvp` (`website` honeypot / `'true'` asiste via normalize); keep skin UX.
-- [ ] 3.2 Gate PR3: `npm test` + `npm run build`. Confirm `MockRsvp.astro` (read-only) still local-only.
+- [x] 3.1 Replace local submit in `src/events/valentina15-n4w8/scripts/client.ts` with `postRsvp` (`website` honeypot / `'true'` asiste via normalize); keep skin UX.
+- [x] 3.2 Gate PR3: `npm test` + `npm run build`. Confirm `MockRsvp.astro` (read-only) still local-only.
 
 ## Phase 4: PR4 — Family C migration
 

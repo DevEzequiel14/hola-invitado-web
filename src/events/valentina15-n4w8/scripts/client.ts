@@ -11,6 +11,7 @@ import {
   whatsappUrl,
   type RsvpMemory,
 } from '../data/quince';
+import { postRsvp } from '../../../lib/rsvp-client';
 
 const audioKey = quince.music.storageKey;
 const rsvpKey = quince.rsvpStorageKey;
@@ -294,43 +295,39 @@ function initRsvp(): void {
 
     const fd = new FormData(form);
     const asiste = readField(fd, 'asiste') === 'true';
-    const payload = {
-      slug: quince.slug,
-      nombre: readField(fd, 'nombre'),
-      asiste,
-      cantidad: asiste ? Number(readField(fd, 'cantidad') || '1') : 0,
-      cancion: readField(fd, 'cancion'),
-      comentario: readField(fd, 'comentario'),
-      website: readField(fd, 'website'),
-      'cf-turnstile-response': readField(fd, 'cf-turnstile-response'),
-    };
+    const nombre = readField(fd, 'nombre');
+    const cantidad = asiste ? Number(readField(fd, 'cantidad') || '1') : 0;
+    const cancion = readField(fd, 'cancion');
+    const comentario = readField(fd, 'comentario');
 
     if (submit) submit.disabled = true;
     try {
-      const res = await fetch('/api/rsvp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+      const result = await postRsvp({
+        slug: quince.slug,
+        nombre,
+        asiste,
+        cantidad,
+        cancion,
+        comentario,
+        website: readField(fd, 'website'),
+        'cf-turnstile-response': readField(fd, 'cf-turnstile-response'),
       });
-      const json = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok || !json.ok) {
-        throw new Error(json.error || 'No se pudo guardar la confirmación.');
+      if (!result.ok) {
+        if (error) {
+          error.hidden = false;
+          error.textContent = result.error;
+        }
+        return;
       }
       const memory: RsvpMemory = {
-        nombre: payload.nombre.trim(),
-        asiste: payload.asiste,
-        cantidad: payload.cantidad,
-        comentario: payload.comentario.trim(),
-        cancion: payload.cancion.trim(),
+        nombre: nombre.trim(),
+        asiste,
+        cantidad,
+        comentario: comentario.trim(),
+        cancion: cancion.trim(),
       };
       sessionStorage.setItem(rsvpKey, JSON.stringify(memory));
       showThanks(section, memory);
-    } catch (err) {
-      if (error) {
-        error.hidden = false;
-        error.textContent =
-          err instanceof Error ? err.message : 'No se pudo guardar la confirmación.';
-      }
     } finally {
       if (submit) submit.disabled = false;
     }

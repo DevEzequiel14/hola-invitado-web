@@ -1,7 +1,7 @@
 # Apply Progress: unify-rsvp-client
 
 **Mode**: Standard (strict_tdd: false)
-**Batch**: Phase 2 / PR2 (Family A) — cumulative with Phase 1
+**Batch**: Phase 3 / PR3 (Family B — Valentina) — cumulative with Phases 1–2
 **Updated**: 2026-12-15
 **Store**: OpenSpec authoritative (Engram hybrid write expected to fail)
 
@@ -18,10 +18,11 @@
 - [x] 2.6 Same for `luna5-s7t2/scripts/invitation.ts`.
 - [x] 2.7 Same for `matildabb-m7w2/scripts/invitation.ts`.
 - [x] 2.8 Gate PR2: `npm test` + `npm run build`.
+- [x] 3.1 Replace local submit in `valentina15-n4w8/scripts/client.ts` with `postRsvp` (`website` honeypot / `'true'` asiste via normalize); keep skin UX.
+- [x] 3.2 Gate PR3: `npm test` + `npm run build`. Confirm `MockRsvp.astro` (read-only) still local-only.
 
 ## Remaining Tasks
 
-- [ ] 3.1–3.2 Family B migration + gate (PR3)
 - [ ] 4.1–4.3 Family C migration + gate (PR4)
 
 ## Files Changed (PR1 — prior batch)
@@ -31,21 +32,31 @@
 | `src/lib/rsvp-client.ts` | Created | 124 lines — `postRsvp`, `normalizeAsiste`, types |
 | `tests/lib/rsvp-client.test.ts` | Created | 159 lines — 9 unit tests |
 
-## Files Changed (PR2 — this batch)
+## Files Changed (PR2 — prior batch)
 
 | File | Action | Notes |
 |------|--------|-------|
-| `src/events/sofiamateo-m4q7/scripts/invitation.ts` | Modified | import `postRsvp`; replace local fetch (~L3, ~L327) |
-| `src/events/eduardo50-b0ca/scripts/invitation.ts` | Modified | same pattern (~L3, ~L327) |
-| `src/events/nicolas60-r1v3/scripts/invitation.ts` | Modified | same pattern (~L3, ~L327) |
-| `src/events/candela30-l4p9/scripts/invitation.ts` | Modified | same pattern (~L3, ~L327) |
-| `src/events/pilarbaut-h3k7/scripts/invitation.ts` | Modified | same pattern (~L3, ~L327) |
-| `src/events/luna5-s7t2/scripts/invitation.ts` | Modified | same pattern (~L3, ~L302) |
-| `src/events/matildabb-m7w2/scripts/invitation.ts` | Modified | same pattern (~L3, ~L302) |
+| `src/events/sofiamateo-m4q7/scripts/invitation.ts` | Modified | import `postRsvp`; replace local fetch |
+| `src/events/eduardo50-b0ca/scripts/invitation.ts` | Modified | same pattern |
+| `src/events/nicolas60-r1v3/scripts/invitation.ts` | Modified | same pattern |
+| `src/events/candela30-l4p9/scripts/invitation.ts` | Modified | same pattern |
+| `src/events/pilarbaut-h3k7/scripts/invitation.ts` | Modified | same pattern |
+| `src/events/luna5-s7t2/scripts/invitation.ts` | Modified | same pattern |
+| `src/events/matildabb-m7w2/scripts/invitation.ts` | Modified | same pattern |
 | `openspec/changes/unify-rsvp-client/tasks.md` | Modified | Phase 2 marked `[x]` |
-| `openspec/changes/unify-rsvp-client/apply-progress.md` | Modified | This file (append/merge) |
+| `openspec/changes/unify-rsvp-client/apply-progress.md` | Modified | PR2 progress |
 
 **Not touched (PR2)**: Valentina `client.ts` (Family B), Federico/Giuliano `RsvpForm.astro` (Family C), `api/rsvp.ts`, `lib/rsvp.ts`, MockRsvp.
+
+## Files Changed (PR3 — this batch)
+
+| File | Action | Notes |
+|------|--------|-------|
+| `src/events/valentina15-n4w8/scripts/client.ts` | Modified | import `postRsvp`; replace local `/api/rsvp` fetch; keep `website` honeypot + boolean asiste for skin memory/thanks |
+| `openspec/changes/unify-rsvp-client/tasks.md` | Modified | Phase 3 marked `[x]` |
+| `openspec/changes/unify-rsvp-client/apply-progress.md` | Modified | This file (append/merge) |
+
+**Not touched (PR3)**: Family C `RsvpForm.astro` (federico18 / giuliano1), `api/rsvp.ts`, `lib/rsvp.ts`, MockRsvp, Family A invitation.ts.
 
 ## Work Unit Evidence (PR1)
 
@@ -65,25 +76,35 @@
 | Runtime harness | N/A — no e2e; build prerenders Family A routes successfully |
 | Rollback boundary | Revert the seven `invitation.ts` files only |
 
-## Authored line count (PR2)
+## Work Unit Evidence (PR3)
+
+| Evidence | Result |
+|----------|--------|
+| Focused test command | `export PATH="$APPDATA/nvm/v22.23.2:$PATH" && npm test` → exit 0; **32 passed** (2 files) |
+| Full gate | `npm run build` → **Complete!** exit 0 (includes `/valentina15-n4w8/index.html`) |
+| Runtime harness | N/A — no e2e; build prerenders Valentina route successfully |
+| MockRsvp check | Read-only confirm: `MockRsvp.astro` has no `/api/rsvp` / `postRsvp` usage — remains local-only |
+| Rollback boundary | Revert `src/events/valentina15-n4w8/scripts/client.ts` only |
+
+## Authored line count (PR3)
 
 | Metric | Value |
 |--------|-------|
-| Diff | **56 insertions / 133 deletions** across 7 files |
-| Authored review impact (add+del) | **189 lines** |
-| Review budget | Under 400 — OK for single PR2 slice |
+| Diff | **25 insertions / 28 deletions** across 1 file |
+| Authored review impact (add+del) | **53 lines** |
+| Review budget | Under 400 — OK for single PR3 slice |
 
 ## Deviations from Design
 
-None — skins keep DOM/UX/motion/sessionStorage/thanks; `postRsvp` owns JSON transport + honeypot (`company`) + boolean `asiste` normalization. Error UX uses `result.error` from shared client (fallback `"No se pudo guardar."`).
+None — Valentina keeps DOM/UX/motion/sessionStorage/thanks; `postRsvp` owns JSON transport + dual honeypot serialization (caller still passes `website`) + boolean/`'true'` asiste normalization. Error UX uses `result.error` from shared client (same as Family A).
 
 ## Workload / PR Boundary
 
 - Mode: chained PR slice (feature-branch-chain, auto-chain)
-- Current work unit: PR2 — Family A (7× invitation.ts)
-- Boundary: starts after PR1 module; ends with all Family A skins on `postRsvp`; Family B/C untouched
-- Next apply: Phase 3 / PR3 (Valentina `client.ts`) after PR2 commit/branch
+- Current work unit: PR3 — Family B (Valentina `client.ts`)
+- Boundary: starts after PR2 Family A; ends with Valentina on `postRsvp`; Family C untouched
+- Next apply: Phase 4 / PR4 (Federico + Giuliano `RsvpForm.astro` → JSON `postRsvp`) after PR3 commit/branch
 
 ## Status
 
-11/16 tasks complete (Phases 1–2 done). Ready for PR2 commit (orchestrator) or next `sdd-apply` for Phase 3.
+13/16 tasks complete (Phases 1–3 done). Ready for PR3 commit (orchestrator) or next `sdd-apply` for Phase 4.
