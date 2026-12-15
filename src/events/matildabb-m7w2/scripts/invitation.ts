@@ -1,5 +1,6 @@
 import { playOverlayIntro, playOverlayExit, playPageMotion, playPaneMotion, playThanksMotion } from './motion';
 import { shower, whatsappHref, mailtoHref } from '../data/shower';
+import { postRsvp } from '../../../lib/rsvp-client';
 
 const AUDIO_KEY = shower.storage.audio;
 const RSVP_KEY = shower.storage.rsvp;
@@ -298,7 +299,7 @@ function setupRsvp() {
 			return;
 		}
 
-		const payload = {
+		const result = await postRsvp({
 			slug: shower.slug,
 			nombre,
 			asiste,
@@ -309,29 +310,17 @@ function setupRsvp() {
 			comentario: String(data.get('comentario') ?? '').trim(),
 			company: String(data.get('company') ?? ''),
 			'cf-turnstile-response': String(data.get('cf-turnstile-response') ?? ''),
-		};
+		});
 
-		try {
-			const res = await fetch('/api/rsvp', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify(payload),
-			});
-			const json = (await res.json()) as { ok?: boolean; error?: string };
-			if (!res.ok || !json.ok) {
-				throw new Error(json.error ?? 'No se pudo guardar.');
-			}
-			sessionStorage.setItem(RSVP_KEY, JSON.stringify({ nombre, asiste, cantidad, menu }));
-			showThanks({ nombre, asiste, cantidad, menu });
-		} catch (error) {
+		if (!result.ok) {
 			if (status) {
 				status.classList.add('is-error');
-				status.textContent =
-					error instanceof Error
-						? error.message
-						: 'No se pudo guardar la confirmación.';
+				status.textContent = result.error;
 			}
+			return;
 		}
+		sessionStorage.setItem(RSVP_KEY, JSON.stringify({ nombre, asiste, cantidad, menu }));
+		showThanks({ nombre, asiste, cantidad, menu });
 	});
 }
 

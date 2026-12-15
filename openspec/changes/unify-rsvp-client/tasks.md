@@ -37,14 +37,14 @@ Threat matrix: N/A (no RED threat tasks).
 
 ## Phase 2: PR2 — Family A migration
 
-- [ ] 2.1 Replace local `/api/rsvp` fetch in `src/events/sofiamateo-m4q7/scripts/invitation.ts` with `postRsvp`; keep DOM/UX/motion.
-- [ ] 2.2 Same for `src/events/eduardo50-b0ca/scripts/invitation.ts`.
-- [ ] 2.3 Same for `src/events/nicolas60-r1v3/scripts/invitation.ts`.
-- [ ] 2.4 Same for `src/events/candela30-l4p9/scripts/invitation.ts`.
-- [ ] 2.5 Same for `src/events/pilarbaut-h3k7/scripts/invitation.ts`.
-- [ ] 2.6 Same for `src/events/luna5-s7t2/scripts/invitation.ts`.
-- [ ] 2.7 Same for `src/events/matildabb-m7w2/scripts/invitation.ts`.
-- [ ] 2.8 Gate PR2: `npm test` + `npm run build`.
+- [x] 2.1 Replace local `/api/rsvp` fetch in `src/events/sofiamateo-m4q7/scripts/invitation.ts` with `postRsvp`; keep DOM/UX/motion.
+- [x] 2.2 Same for `src/events/eduardo50-b0ca/scripts/invitation.ts`.
+- [x] 2.3 Same for `src/events/nicolas60-r1v3/scripts/invitation.ts`.
+- [x] 2.4 Same for `src/events/candela30-l4p9/scripts/invitation.ts`.
+- [x] 2.5 Same for `src/events/pilarbaut-h3k7/scripts/invitation.ts`.
+- [x] 2.6 Same for `src/events/luna5-s7t2/scripts/invitation.ts`.
+- [x] 2.7 Same for `src/events/matildabb-m7w2/scripts/invitation.ts`.
+- [x] 2.8 Gate PR2: `npm test` + `npm run build`.
 
 ## Phase 3: PR3 — Family B migration
 
